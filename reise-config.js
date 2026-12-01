@@ -10,11 +10,11 @@ const REISE = {
 // ── Reise-Zahlen ───────────────────────────────────────────────
   kmZurueckgelegt:      24250,
   // ── Orte besucht (Pins auf karte.html, Status visited + current) ─
-  orteBesucht:          70,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
+  orteBesucht:          72,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
   // ── Nächste Woche / Aktueller Ausblick ─────────────────────────
-  naechsteWoche: 'Seit dem 27.11. sind wir in La Paloma. Am 29.11. geht es weiter nach Cabo Polonio 🙌',  // ✏️ hier anpassen
+  naechsteWoche: 'Seit dem 01.12. sind wir in Punta del Diablo. Am 04.12. geht es zurück nach Montevideo und am 06.12. mit der Fähre nach Buenos Aires 🙌',  // ✏️ hier anpassen
   // ── Aktueller Standort (Stadt-Ebene, fuer die Live-Reisestatus-Box) ─
-  standort: 'La Paloma, Uruguay',  // ✏️ hier anpassen
+  standort: 'Punta del Diablo, Uruguay',  // ✏️ hier anpassen
   // ── Südamerika-Reise: Status pro Land ──────────────────────────
   suedamerika: [
     { name: 'Kolumbien',      iso: 170, status: 'visited', href: 'kolumbien.html'         },
