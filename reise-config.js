@@ -5,8 +5,8 @@ const REISE = {
   // ── Reise-Start ────────────────────────────────────────────────
   startDatum: new Date('2026-02-25'),
   // ── Persönliche Länder-Bilanz (Lifetime, inkl. vor der Reise) ──
-  sergenLaender: 18,
-  juliaLaender:  51,
+  sergenLaender: 19,
+  juliaLaender:  52,
 // ── Reise-Zahlen ───────────────────────────────────────────────
   kmZurueckgelegt:      26250,
   // ── Orte besucht (Pins auf karte.html, Status visited + current) ─

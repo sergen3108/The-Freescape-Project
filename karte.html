@@ -338,18 +338,20 @@
         <div class="status-card">
           <div class="status-card__header">
             <h3>Reisestatus</h3>
-            <p>Zuletzt aktualisiert: Nov 2026</p>
+            <p>Zuletzt aktualisiert: Dez 2026</p>
           </div>
-          <ul class="status-list">
+          <!-- Liste wird aus laender-config.js neu aufgebaut (Script unten),
+               das HTML hier ist nur der Fallback ohne JavaScript -->
+          <ul class="status-list" id="status-list">
             <li><div class="status-dot status-dot--visited"></div> Kolumbien</li>
             <li><div class="status-dot status-dot--visited"></div> Ecuador</li>
             <li><div class="status-dot status-dot--visited"></div> Peru</li>
             <li><div class="status-dot status-dot--visited"></div> Bolivien</li>
             <li><div class="status-dot status-dot--visited"></div> Chile</li>
             <li><div class="status-dot status-dot--visited"></div> Argentinien</li>
-            <li><div class="status-dot status-dot--current"></div> Uruguay &nbsp;<strong style="color:var(--terra-600);font-size:0.75rem;">← wir sind hier</strong></li>
+            <li><div class="status-dot status-dot--visited"></div> Uruguay</li>
+            <li><div class="status-dot status-dot--current"></div> Paraguay &nbsp;<strong style="color:var(--terra-600);font-size:0.75rem;">← wir sind hier</strong></li>
             <li><div class="status-dot status-dot--planned"></div> Brasilien</li>
-            <li><div class="status-dot status-dot--planned"></div> Paraguay</li>
           </ul>
         </div>
 
@@ -456,6 +458,22 @@
 <script src="laender-config.js" defer></script>
 <script src="reise-config.js" defer></script>
 <script src="main.js" defer></script>
+
+<script>
+/* Reisestatus-Liste aus laender-config.js (Reihenfolge wie auf der Reise) */
+document.addEventListener('DOMContentLoaded', function () {
+  var ul = document.getElementById('status-list');
+  if (!ul || !window.LAENDER) return;
+  var KLASSE = { bereist: 'visited', aktuell: 'current', geplant: 'planned' };
+  ul.innerHTML = window.LAENDER.slice()
+    .sort(function (a, b) { return a.reihenfolge - b.reihenfolge; })
+    .map(function (l) {
+      return '<li><div class="status-dot status-dot--' + KLASSE[l.status] + '"></div> ' + l.name
+        + (l.status === 'aktuell' ? ' &nbsp;<strong style="color:var(--terra-600);font-size:0.75rem;">← wir sind hier</strong>' : '')
+        + '</li>';
+    }).join('');
+});
+</script>
 
 <script>
 /* ═══════════════════════════════════════════════════════
