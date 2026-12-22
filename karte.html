@@ -181,8 +181,8 @@
           <a href="chile.html" class="nav__dropdown-link">Chile</a>
           <a href="argentinien.html" class="nav__dropdown-link">Argentinien</a>
           <a href="uruguay.html" class="nav__dropdown-link">Uruguay</a>
+          <a href="paraguay.html" class="nav__dropdown-link">Paraguay</a>
           <a href="laender.html#geplant" class="nav__dropdown-link nav__dropdown-link--geplant">Brasilien</a>
-          <a href="laender.html#geplant" class="nav__dropdown-link nav__dropdown-link--geplant">Paraguay</a>
         </div>
       </div>
       <div class="nav__dropdown">
@@ -249,6 +249,7 @@
     <a href="chile.html" class="nav__mobile-link nav__mobile-sublink">Chile</a>
     <a href="argentinien.html" class="nav__mobile-link nav__mobile-sublink">Argentinien</a>
     <a href="uruguay.html" class="nav__mobile-link nav__mobile-sublink">Uruguay</a>
+    <a href="paraguay.html" class="nav__mobile-link nav__mobile-sublink">Paraguay</a>
   </div>
   <a href="https://www.youtube.com/@TheFreescapeProject" class="nav__mobile-link" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
@@ -355,7 +356,7 @@
         <!-- Nächste Station -->
         <div style="margin-top:1.25rem;background:var(--terra-100);border:1.5px solid var(--terra-300);border-radius:var(--r-lg);padding:1.25rem 1.5rem;">
           <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--terra-700);margin-bottom:0.5rem;">📍 Aktuell</p>
-          <p style="font-size:0.9rem;color:var(--terra-700);line-height:1.6;" id="naechste-woche-text">Seit dem 01.12. sind wir in Punta del Diablo. Am 04.12. geht es zurück nach Montevideo und am 06.12. mit der Fähre nach Buenos Aires 🙌</p>
+          <p style="font-size:0.9rem;color:var(--terra-700);line-height:1.6;" id="naechste-woche-text">Seit dem 20.12. sind wir in Asunción. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien 🙌</p>
         </div>
 
       </div>
@@ -414,8 +415,8 @@
           <a href="chile.html" class="footer__link">Chile</a>
           <a href="argentinien.html" class="footer__link">Argentinien</a>
           <a href="uruguay.html" class="footer__link">Uruguay</a>
+          <a href="paraguay.html" class="footer__link">Paraguay</a>
           <a href="laender.html#geplant" class="footer__link footer__link--geplant">Brasilien</a>
-          <a href="laender.html#geplant" class="footer__link footer__link--geplant">Paraguay</a>
         </div>
       </div>
       <div>
@@ -539,17 +540,21 @@ const pins = [
   // ── ARGENTINIEN (zurück) ───────────────────────────────
   { lat: -50.3380, lng: -72.2650, status: "visited", name: "El Calafate", desc: "Vom 09. bis 15.11. am Lago Argentino, dem Tor zum Perito-Moreno-Gletscher in Patagonien, per Flug weiter nach Bariloche.", link: "", linkText: "" },
   { lat: -41.1335, lng: -71.3103, status: "visited", name: "Bariloche", desc: "Vom 15. bis 19.11. am Lago Nahuel Huapi im Norden Patagoniens, per Flug aus El Calafate und per Flug weiter nach Buenos Aires.", link: "", linkText: "" },
-  { lat: -34.6037, lng: -58.3816, status: "visited", name: "Buenos Aires", desc: "Vom 19. bis 23.11. in der Hauptstadt am Río de la Plata, per Flug aus Bariloche und mit der Fähre weiter nach Colonia del Sacramento in Uruguay.", link: "", linkText: "" },
+  { lat: -34.6037, lng: -58.3816, status: "visited", name: "Buenos Aires", desc: "Vom 19. bis 23.11. in der Hauptstadt am Río de la Plata, per Flug aus Bariloche und mit der Fähre weiter nach Colonia del Sacramento in Uruguay. Vom 06. bis 17.12. ein zweites Mal hier, mit der Fähre aus Colonia del Sacramento und mit dem Nachtbus weiter nach Posadas.", link: "", linkText: "" },
   // ── URUGUAY ────────────────────────────────────────────
-  { lat: -34.4626, lng: -57.8400, status: "visited", name: "Colonia del Sacramento", desc: "Vom 23. bis 24.11. in der kolonialen Altstadt am Río de la Plata, mit der Fähre aus Buenos Aires und mit dem Bus weiter nach Montevideo.", link: "", linkText: "" },
-  { lat: -34.9011, lng: -56.1645, status: "visited", name: "Montevideo", desc: "Vom 24. bis 26.11. in der Hauptstadt Uruguays am Río de la Plata, mit dem Bus aus Colonia del Sacramento und weiter nach Maldonado.", link: "", linkText: "" },
+  { lat: -34.4626, lng: -57.8400, status: "visited", name: "Colonia del Sacramento", desc: "Vom 23. bis 24.11. in der kolonialen Altstadt am Río de la Plata, mit der Fähre aus Buenos Aires und mit dem Bus weiter nach Montevideo. Am 06.12. auf dem Rückweg mit dem Bus aus Montevideo und mit der Fähre zurück nach Buenos Aires.", link: "", linkText: "" },
+  { lat: -34.9011, lng: -56.1645, status: "visited", name: "Montevideo", desc: "Vom 24. bis 26.11. in der Hauptstadt Uruguays am Río de la Plata, mit dem Bus aus Colonia del Sacramento und weiter nach Maldonado. Vom 04. bis 06.12. ein zweites Mal hier, aus Punta del Diablo und mit dem Bus weiter nach Colonia del Sacramento.", link: "", linkText: "" },
   { lat: -34.9088, lng: -54.9580, status: "visited", name: "Maldonado", desc: "Vom 26. bis 27.11. an der Atlantikküste bei Punta del Este, aus Montevideo und weiter nach La Paloma.", link: "", linkText: "" },
   { lat: -34.6627, lng: -54.1636, status: "visited", name: "La Paloma", desc: "Vom 27. bis 29.11. im Badeort an der Atlantikküste im Departamento Rocha, aus Maldonado und mit dem Bus weiter nach Cabo Polonio.", link: "", linkText: "" },
   { lat: -34.4036, lng: -53.7795, status: "visited", name: "Cabo Polonio", desc: "Vom 29.11. bis 01.12. im kleinen Küstendorf zwischen Dünen und Atlantik, mit dem Bus aus La Paloma und mit dem Bus weiter nach Punta del Diablo.", link: "", linkText: "" },
-  { lat: -34.0453, lng: -53.5447, status: "current", name: "Punta del Diablo ← wir sind hier", desc: "Seit dem 01.12. im Fischerdorf an der Atlantikküste nahe der brasilianischen Grenze. Am 04.12. geht es zurück nach Montevideo und am 06.12. mit der Fähre nach Buenos Aires.", link: "", linkText: "" },
+  { lat: -34.0453, lng: -53.5447, status: "visited", name: "Punta del Diablo", desc: "Vom 01. bis 04.12. im Fischerdorf an der Atlantikküste nahe der brasilianischen Grenze, mit dem Bus aus Cabo Polonio und zurück nach Montevideo.", link: "", linkText: "" },
+  // ── PARAGUAY ───────────────────────────────────────────
+  { lat: -27.3306, lng: -55.8667, status: "visited", name: "Encarnación", desc: "Vom 18. bis 20.12. am Río Paraná, mit dem Nachtbus aus Buenos Aires nach Posadas und von dort mit dem Bus über die Grenze, mit dem Bus weiter nach Asunción.", link: "", linkText: "" },
+  { lat: -25.2637, lng: -57.5759, status: "current", name: "Asunción ← wir sind hier", desc: "Seit dem 20.12. in der Hauptstadt Paraguays am Río Paraguay, mit dem Bus aus Encarnación. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien.", link: "", linkText: "" },
   // ── JULIA (15. bis 22.10. separat) ─────────────────────
   { lat: -27.1127, lng: -109.3497, status: "visited", person: "julia", name: "Hanga Roa, Osterinsel", desc: "Julia war vom 15. bis 22.10. auf der Osterinsel (Rapa Nui), Sergen hat in Santiago auf sie gewartet.", link: "", linkText: "" },
   // ── GEPLANT ────────────────────────────────────────────
+  { lat: -25.5163, lng: -54.5854, status: "planned", name: "Foz do Iguaçu", desc: "Geplant: ab dem 23.12., an den Iguaçu-Wasserfällen, unsere erste Station in Brasilien.", link: "", linkText: "" },
 ];
 
 const MAP_CENTER = [-10, -68];
@@ -608,6 +613,12 @@ const ROUTE = [
   { type: "land",   coords: [[-34.9088,-54.9580],[-34.6627,-54.1636]] },
   { type: "land",   coords: [[-34.6627,-54.1636],[-34.4036,-53.7795]] },
   { type: "land",   coords: [[-34.4036,-53.7795],[-34.0453,-53.5447]] },
+  { type: "land",   coords: [[-34.0453,-53.5447],[-34.9011,-56.1645]] },
+  { type: "land",   coords: [[-34.9011,-56.1645],[-34.4626,-57.8400]] },
+  { type: "land",   coords: [[-34.4626,-57.8400],[-34.6037,-58.3816]] },
+  { type: "land",   coords: [[-34.6037,-58.3816],[-27.3671,-55.8961],[-27.3306,-55.8667]] },
+  { type: "land",   coords: [[-27.3306,-55.8667],[-25.2637,-57.5759]] },
+  { type: "next",   coords: [[-25.2637,-57.5759],[-25.5163,-54.5854]] },
 ];
 
 const ROUTE_STYLES = {

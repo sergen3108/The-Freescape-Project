@@ -8,13 +8,13 @@ const REISE = {
   sergenLaender: 18,
   juliaLaender:  51,
 // ── Reise-Zahlen ───────────────────────────────────────────────
-  kmZurueckgelegt:      24250,
+  kmZurueckgelegt:      26250,
   // ── Orte besucht (Pins auf karte.html, Status visited + current) ─
-  orteBesucht:          72,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
+  orteBesucht:          74,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
   // ── Nächste Woche / Aktueller Ausblick ─────────────────────────
-  naechsteWoche: 'Seit dem 01.12. sind wir in Punta del Diablo. Am 04.12. geht es zurück nach Montevideo und am 06.12. mit der Fähre nach Buenos Aires 🙌',  // ✏️ hier anpassen
+  naechsteWoche: 'Seit dem 20.12. sind wir in Asunción. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien 🙌',  // ✏️ hier anpassen
   // ── Aktueller Standort (Stadt-Ebene, fuer die Live-Reisestatus-Box) ─
-  standort: 'Punta del Diablo, Uruguay',  // ✏️ hier anpassen
+  standort: 'Asunción, Paraguay',  // ✏️ hier anpassen
   // ── Südamerika-Reise: Status pro Land ──────────────────────────
   suedamerika: [
     { name: 'Kolumbien',      iso: 170, status: 'visited', href: 'kolumbien.html'         },
@@ -25,8 +25,8 @@ const REISE = {
     { name: 'Argentinien',    iso:  32, status: 'visited', href: 'argentinien.html'       },
     { name: 'Brasilien',      iso:  76, status: '',        href: 'laender.html#geplant'   },
     { name: 'Venezuela',      iso: 862, status: '',        href: '#'                      },
-    { name: 'Uruguay',        iso: 858, status: 'current', href: 'uruguay.html'           },
-    { name: 'Paraguay',       iso: 600, status: '',        href: 'laender.html#geplant'   },
+    { name: 'Uruguay',        iso: 858, status: 'visited', href: 'uruguay.html'           },
+    { name: 'Paraguay',       iso: 600, status: 'current', href: 'paraguay.html'          },
     { name: 'Guyana',         iso: 328, status: '',        href: '#'                      },
     { name: 'Suriname',       iso: 740, status: '',        href: '#'                      },
     { name: 'Franz. Guayana', iso: 254, status: '',        href: '#'                      },

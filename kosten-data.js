@@ -126,5 +126,36 @@ window.KOSTEN = [
         kategorien: { activities: 309.76, accommodation: 189.98, food: 131.63, transportation: 646.18, others: 23.41 }
       }
     }
+  },
+  {
+    // Drei Aufenthalte zusammengerechnet: 08.09. bis 03.10. (1.285,24),
+    // 09. bis 23.11. (834,27) und 06. bis 18.12. (641,76).
+    // others = Handy (10,18) + Souvenirs (0,62) + Sonstiges (10,98)
+    slug: 'argentinien',
+    name: 'Argentinien',
+    color: '#d44d8c',
+    defaultKey: 'gesamt',
+    variants: {
+      gesamt: {
+        zeitraum: '08.09. bis 03.10., 09. bis 23.11. und 06. bis 18.12.2026',
+        tage: 51,
+        gesamt: 2761.27,
+        kategorien: { activities: 352.35, accommodation: 825.84, food: 836.41, transportation: 724.89, others: 21.78 }
+      }
+    }
+  },
+  {
+    slug: 'uruguay',
+    name: 'Uruguay',
+    color: '#22a3b8',
+    defaultKey: 'gesamt',
+    variants: {
+      gesamt: {
+        zeitraum: '23.11. bis 06.12.2026',
+        tage: 13,
+        gesamt: 618.49,
+        kategorien: { activities: 5.68, accommodation: 282.42, food: 175.49, transportation: 154.90, others: 0 }
+      }
+    }
   }
 ];
