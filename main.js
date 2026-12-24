@@ -214,12 +214,20 @@ document.addEventListener('DOMContentLoaded', () => {
      Touch: erstes Tippen oeffnet das Menue, zweites Tippen auf
      "Reiseziele" fuehrt zur Seite. Tippen daneben schliesst.
      Tastatur: Enter/Leertaste auf "Reiseplanung" oder Pfeil runter
-     oeffnet und springt in das Menue, Escape schliesst. */
+     oeffnet und springt in das Menue, Escape schliesst.
+     Untermenue je Kontinent (.nav__flyout): Maus per Hover (CSS),
+     Touch wie oben, Tastatur Pfeil rechts oeffnet, Pfeil links oder
+     Escape schliesst nur das Untermenue. */
   const dropdowns = [...document.querySelectorAll('.nav__dropdown')];
   let lastPointer = 'mouse';
   document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; }, true);
 
+  const setFlyout = (fly, open) => {
+    fly.classList.toggle('nav__flyout--open', open);
+    fly.querySelector('.nav__flyout-toggle')?.setAttribute('aria-expanded', String(open));
+  };
   const setDropdown = (dd, open) => {
+    if (!open) dd.querySelectorAll('.nav__flyout--open').forEach(fly => setFlyout(fly, false));
     dd.classList.toggle('nav__dropdown--open', open);
     dd.querySelector('.nav__dropdown-toggle')?.setAttribute('aria-expanded', String(open));
   };
@@ -264,6 +272,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     dd.addEventListener('mouseleave', () => {
       if (lastPointer === 'mouse') setDropdown(dd, false);
+    });
+  });
+
+  document.querySelectorAll('.nav__flyout').forEach(fly => {
+    const toggle = fly.querySelector('.nav__flyout-toggle');
+    if (!toggle) return;
+    const flyoutOpen = () => fly.classList.contains('nav__flyout--open');
+    const openFlyout = () => {
+      fly.parentElement.querySelectorAll('.nav__flyout--open').forEach(f => { if (f !== fly) setFlyout(f, false); });
+      setFlyout(fly, true);
+    };
+
+    // Erstes Tippen oeffnet, zweites fuehrt zur Seite. Maus und Tastatur
+    // (detail 0) folgen dem Link direkt.
+    toggle.addEventListener('click', e => {
+      if (e.detail === 0 || lastPointer === 'mouse' || flyoutOpen()) return;
+      e.preventDefault();
+      openFlyout();
+    });
+
+    fly.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && document.activeElement === toggle) {
+        e.preventDefault();
+        openFlyout();
+        fly.querySelector('.nav__flyout-menu a')?.focus();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'Escape') && flyoutOpen()) {
+        e.preventDefault();
+        e.stopPropagation(); // sonst schliesst Escape gleich das ganze Dropdown
+        toggle.focus();
+        setFlyout(fly, false);
+      }
+    });
+
+    fly.addEventListener('focusout', e => {
+      if (!fly.contains(e.relatedTarget)) setFlyout(fly, false);
     });
   });
 

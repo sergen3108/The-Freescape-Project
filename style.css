@@ -359,19 +359,60 @@ h4 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
 .nav__dropdown-link--alle { font-weight: 600; }
 .nav__dropdown-link--geplant { opacity: 0.55; }
 .nav__dropdown-link.active { color: var(--white); background: rgba(255,255,255,0.1); }
-/* Kontinent-Ueberschrift im Menue "Reiseziele" */
-.nav__dropdown-gruppe {
-  display: block;
-  color: var(--terra-400);
-  font-family: var(--font-nav);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: var(--sp-2) var(--sp-3) 2px;
-}
-.nav__dropdown-gruppe:hover { color: var(--terra-300); text-decoration: underline; }
 .nav__dropdown-trenner { border-top: 1px solid rgba(255,255,255,0.1); margin: 4px 0; }
+
+/* Untermenue je Kontinent ("Suedamerika"), klappt rechts neben dem
+   Dropdown auf. Offen per Hover (Maus) oder .nav__flyout--open aus main.js. */
+.nav__flyout { position: relative; }
+.nav__flyout-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.nav__flyout-toggle svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; }
+.nav__flyout-menu {
+  position: absolute;
+  top: calc(-1 * var(--sp-2) - 1px);
+  left: calc(100% + var(--sp-2) + 8px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--zeilen, 5), auto);
+  grid-auto-columns: minmax(130px, 1fr);
+  column-gap: var(--sp-1);
+  background: var(--green-900);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-md);
+  padding: var(--sp-2);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  /* Schliesst 200ms verzoegert, damit es bei schraeger Mausbewegung
+     in die Laenderliste nicht zuklappt */
+  transition: opacity var(--t-fast) 200ms, visibility 0s linear 350ms;
+}
+/* Bruecke ueber die Luecke zwischen den beiden Menues */
+.nav__flyout-menu::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -20px;
+  width: 20px;
+}
+.nav__flyout--open .nav__flyout-toggle { color: var(--white); background: rgba(255,255,255,0.08); }
+.nav__flyout--open .nav__flyout-menu {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .nav__flyout:hover .nav__flyout-toggle { color: var(--white); background: rgba(255,255,255,0.08); }
+  .nav__flyout:hover .nav__flyout-menu {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
 
 /* === LANGUAGE SWITCHER =======================================
    Deaktiviert (siehe .lang-switcher { display:none } weiter unten).
@@ -572,15 +613,7 @@ h4 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
   font-size: 1.1rem;
   color: rgba(255,255,255,0.65);
 }
-.nav__mobile-gruppe {
-  padding: var(--sp-4) var(--sp-4) var(--sp-1) var(--sp-8);
-  color: var(--terra-400);
-  font-family: var(--font-nav);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+.nav__mobile-sublink--land { padding-left: var(--sp-12); }
 
 /* === BUTTONS =============================================== */
 .btn {

@@ -222,7 +222,7 @@ window.laenderSortiert = function () {
    Gruppierung im Nav-Menue "Reiseziele". Jedes Land oben hat ein
    Feld kontinent mit dem slug von hier. Neuer Kontinent: hier
    eintragen (seite = Uebersichtsseite des Kontinents), dann
-   erscheint er automatisch als eigener Block im Menue. */
+   erscheint er automatisch als eigener Punkt mit Untermenue. */
 window.KONTINENTE = [
   { slug: 'suedamerika', name: 'Südamerika', seite: 'laender.html' }
 ];
@@ -251,15 +251,23 @@ document.addEventListener('DOMContentLoaded', function () {
   var menu = document.getElementById('nav-reiseziele-menu');
   if (menu) {
     var html = '<a href="laender.html" class="nav__dropdown-link nav__dropdown-link--alle">Alle Reiseziele</a>';
+    html += '<div class="nav__dropdown-trenner"></div>';
     gruppen.forEach(function (g) {
-      html += '<div class="nav__dropdown-trenner"></div>'
-        + '<a href="' + g.kontinent.seite + '" class="nav__dropdown-gruppe">' + g.kontinent.name + '</a>';
+      // Je Kontinent ein Untermenue, das seitlich aufklappt (Logik in main.js).
+      // --zeilen verteilt die Laender auf zwei Spalten.
+      var id = 'nav-flyout-' + g.kontinent.slug;
+      var zeilen = Math.ceil((g.bereist.length + g.geplant.length) / 2);
+      html += '<div class="nav__flyout">'
+        + '<a href="' + g.kontinent.seite + '" class="nav__dropdown-link nav__flyout-toggle" aria-expanded="false" aria-controls="' + id + '">' + g.kontinent.name
+        + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'
+        + '<div class="nav__flyout-menu" id="' + id + '" style="--zeilen:' + zeilen + '">';
       g.bereist.forEach(function (l) {
         html += '<a href="' + l.datei + '" class="nav__dropdown-link">' + l.name + '</a>';
       });
       g.geplant.forEach(function (l) {
         html += '<a href="laender.html#geplant" class="nav__dropdown-link nav__dropdown-link--geplant">' + l.name + '</a>';
       });
+      html += '</div></div>';
     });
     menu.innerHTML = html;
   }
@@ -270,10 +278,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var mhtml = '<a href="laender.html" class="nav__mobile-link nav__mobile-sublink">Alle Reiseziele</a>';
     gruppen.forEach(function (g) {
       if (!g.bereist.length) return;
-      mhtml += '<span class="nav__mobile-gruppe">' + g.kontinent.name + '</span>';
+      var id = 'nav-mobile-' + g.kontinent.slug + '-submenu';
+      mhtml += '<button type="button" class="nav__mobile-link nav__mobile-sublink nav__mobile-toggle" aria-expanded="false" aria-controls="' + id + '">' + g.kontinent.name
+        + ' <svg class="nav__mobile-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>'
+        + '<div class="nav__mobile-submenu" id="' + id + '" hidden>';
       g.bereist.forEach(function (l) {
-        mhtml += '<a href="' + l.datei + '" class="nav__mobile-link nav__mobile-sublink">' + l.name + '</a>';
+        mhtml += '<a href="' + l.datei + '" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">' + l.name + '</a>';
       });
+      mhtml += '</div>';
     });
     submenu.innerHTML = mhtml;
   }

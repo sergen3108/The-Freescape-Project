@@ -43,16 +43,22 @@
         <div class="nav__dropdown-menu" id="nav-reiseziele-menu">
           <a href="laender.html" class="nav__dropdown-link nav__dropdown-link--alle">Alle Reiseziele</a>
           <div class="nav__dropdown-trenner"></div>
-          <a href="laender.html" class="nav__dropdown-gruppe">Südamerika</a>
-          <a href="kolumbien.html" class="nav__dropdown-link">Kolumbien</a>
-          <a href="ecuador.html" class="nav__dropdown-link">Ecuador</a>
-          <a href="peru.html" class="nav__dropdown-link">Peru</a>
-          <a href="bolivien.html" class="nav__dropdown-link">Bolivien</a>
-          <a href="chile.html" class="nav__dropdown-link">Chile</a>
-          <a href="argentinien.html" class="nav__dropdown-link">Argentinien</a>
-          <a href="uruguay.html" class="nav__dropdown-link">Uruguay</a>
-          <a href="paraguay.html" class="nav__dropdown-link">Paraguay</a>
-          <a href="brasilien.html" class="nav__dropdown-link">Brasilien</a>
+          <div class="nav__flyout">
+            <a href="laender.html" class="nav__dropdown-link nav__flyout-toggle" aria-expanded="false" aria-controls="nav-flyout-suedamerika">Südamerika
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+            <div class="nav__flyout-menu" id="nav-flyout-suedamerika" style="--zeilen:5">
+              <a href="kolumbien.html" class="nav__dropdown-link">Kolumbien</a>
+              <a href="ecuador.html" class="nav__dropdown-link">Ecuador</a>
+              <a href="peru.html" class="nav__dropdown-link">Peru</a>
+              <a href="bolivien.html" class="nav__dropdown-link">Bolivien</a>
+              <a href="chile.html" class="nav__dropdown-link">Chile</a>
+              <a href="argentinien.html" class="nav__dropdown-link">Argentinien</a>
+              <a href="uruguay.html" class="nav__dropdown-link">Uruguay</a>
+              <a href="paraguay.html" class="nav__dropdown-link">Paraguay</a>
+              <a href="brasilien.html" class="nav__dropdown-link">Brasilien</a>
+            </div>
+          </div>
         </div>
       </div>
       <div class="nav__dropdown">
@@ -111,16 +117,21 @@
   </button>
   <div class="nav__mobile-submenu" id="nav-mobile-laender-submenu" hidden>
     <a href="laender.html" class="nav__mobile-link nav__mobile-sublink">Alle Reiseziele</a>
-    <span class="nav__mobile-gruppe">Südamerika</span>
-    <a href="kolumbien.html" class="nav__mobile-link nav__mobile-sublink">Kolumbien</a>
-    <a href="ecuador.html" class="nav__mobile-link nav__mobile-sublink">Ecuador</a>
-    <a href="peru.html" class="nav__mobile-link nav__mobile-sublink">Peru</a>
-    <a href="bolivien.html" class="nav__mobile-link nav__mobile-sublink">Bolivien</a>
-    <a href="chile.html" class="nav__mobile-link nav__mobile-sublink">Chile</a>
-    <a href="argentinien.html" class="nav__mobile-link nav__mobile-sublink">Argentinien</a>
-    <a href="uruguay.html" class="nav__mobile-link nav__mobile-sublink">Uruguay</a>
-    <a href="paraguay.html" class="nav__mobile-link nav__mobile-sublink">Paraguay</a>
-    <a href="brasilien.html" class="nav__mobile-link nav__mobile-sublink">Brasilien</a>
+    <button type="button" class="nav__mobile-link nav__mobile-sublink nav__mobile-toggle" aria-expanded="false" aria-controls="nav-mobile-suedamerika-submenu">
+      Südamerika
+      <svg class="nav__mobile-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="nav__mobile-submenu" id="nav-mobile-suedamerika-submenu" hidden>
+      <a href="kolumbien.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Kolumbien</a>
+      <a href="ecuador.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Ecuador</a>
+      <a href="peru.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Peru</a>
+      <a href="bolivien.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Bolivien</a>
+      <a href="chile.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Chile</a>
+      <a href="argentinien.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Argentinien</a>
+      <a href="uruguay.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Uruguay</a>
+      <a href="paraguay.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Paraguay</a>
+      <a href="brasilien.html" class="nav__mobile-link nav__mobile-sublink nav__mobile-sublink--land">Brasilien</a>
+    </div>
   </div>
   <a href="https://www.youtube.com/@TheFreescapeProject" class="nav__mobile-link" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
