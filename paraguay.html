@@ -233,7 +233,7 @@
       <p class="land-text">
         Nach Buenos Aires ging es mit dem Nachtbus nach Posadas im Nordosten Argentiniens und von dort mit
         dem Bus über die Brücke über den Río Paraná nach Encarnación, unser achtes Land auf dieser Reise.
-        Am 20.12. ging es mit dem Bus weiter in die Hauptstadt Asunción. Am 23.12. ging es weiter nach
+        Am 20.12. ging es mit dem Bus weiter in die Hauptstadt Asunción. Am 23.12. fuhren wir mit dem Bus weiter nach
         Foz do Iguaçu in Brasilien.
       </p>
       <p class="land-text">
@@ -275,15 +275,38 @@
       <p class="overline">Reisekasse</p>
       <h2>Was Paraguay uns gekostet hat</h2>
       <p class="lead" style="margin:0;">
-        Die Kosten für Paraguay tragen wir nach, sobald alles abgerechnet ist,
-        dann seht ihr hier, wie viel wirklich zusammengekommen ist. Bei den anderen Ländern
-        seht ihr schon, wie detailliert wir das aufschlüsseln.
+        Unsere fünf Tage in Paraguay haben 210,56 Euro pro Person gekostet, rund 42 Euro pro Tag.
+        Der größte Posten war die Unterkunft mit gut 40 Prozent, danach kamen Essen und Transport.
       </p>
     </div>
 
-    <div class="kosten-card kosten-card--placeholder">
-      <div class="kosten-card__placeholder-icon">💸</div>
-      <p class="kosten-card__placeholder-text">Daten folgen in Kürze.</p>
+    <div class="kosten-card" id="kosten-paraguay">
+      <div class="kosten-card__head">
+        <div>
+          <span class="kosten-card__total-value" data-k="total">–</span>
+          <span class="kosten-card__total-label">Gesamt pro Person</span>
+        </div>
+        <div class="kosten-card__facts">
+          <span data-k="zeitraum">–</span>
+          <strong data-k="tage">–</strong>
+        </div>
+      </div>
+
+      <div class="kosten-card__body">
+        <div class="kosten-chart">
+          <svg data-k="donut" role="img" aria-label="Kostenverteilung Paraguay nach Kategorie"></svg>
+          <div class="kosten-chart__center">
+            <span class="kosten-chart__center-value" data-k="perday">–</span>
+            <span class="kosten-chart__center-label">Ø pro Tag</span>
+          </div>
+        </div>
+        <ul class="kosten-legend" data-k="legend"></ul>
+      </div>
+
+      <div class="kosten-card__monthly">
+        <span class="kosten-card__monthly-value" data-k="permonth">–</span>
+        <span class="kosten-card__monthly-label">⌀ Ausgaben pro Monat</span>
+      </div>
     </div>
     <p class="kosten-hinweis">Hinweis: Unsere Auslandskrankenversicherung ist in diesen Zahlen nicht enthalten. Die haben wir einmal für die gesamte Reise abgeschlossen und nicht auf einzelne Länder aufgeteilt. Eine ausführliche Erklärung zu unseren Kosten pro Land folgt außerdem in einem eigenen YouTube-Video.</p>
     <p style="margin-top:1.5rem;"><a href="kosten.html" class="btn btn-outline">Alle Länder im Kostenvergleich →</a></p>
@@ -467,7 +490,16 @@
 <script src="laender-config.js" defer></script>
 <script src="reise-config.js" defer></script>
 <script src="vlog-utils.js" defer></script>
+<script src="kosten-data.js" defer></script>
+<script src="kosten-widget.js" defer></script>
 <script src="main.js" defer></script>
+
+<!-- ── Reisekosten-Daten Paraguay (Zahlen stehen in kosten-data.js) ───────────────────────────────── -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  KostenWidget.init(document.getElementById('kosten-paraguay'), KostenWidget.land('paraguay'));
+});
+</script>
 
 <!-- ── Länderspezifische Inhalte (Blog + Vlogs fuer DIESES Land) ── -->
 <script src="land-page.js" data-land="paraguay" defer></script>

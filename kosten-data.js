@@ -157,5 +157,19 @@ window.KOSTEN = [
         kategorien: { activities: 5.68, accommodation: 282.42, food: 175.49, transportation: 154.90, others: 0 }
       }
     }
+  },
+  {
+    slug: 'paraguay',
+    name: 'Paraguay',
+    color: '#8c5a3c',
+    defaultKey: 'gesamt',
+    variants: {
+      gesamt: {
+        zeitraum: '18.12. bis 23.12.2026',
+        tage: 5,
+        gesamt: 210.56,
+        kategorien: { activities: 17.31, accommodation: 85.58, food: 65.96, transportation: 41.71, others: 0 }
+      }
+    }
   }
 ];
