@@ -5,16 +5,16 @@ const REISE = {
   // ── Reise-Start ────────────────────────────────────────────────
   startDatum: new Date('2026-02-25'),
   // ── Persönliche Länder-Bilanz (Lifetime, inkl. vor der Reise) ──
-  sergenLaender: 19,
-  juliaLaender:  52,
+  sergenLaender: 20,
+  juliaLaender:  53,
 // ── Reise-Zahlen ───────────────────────────────────────────────
-  kmZurueckgelegt:      26250,
+  kmZurueckgelegt:      26600,
   // ── Orte besucht (Pins auf karte.html, Status visited + current) ─
-  orteBesucht:          74,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
+  orteBesucht:          75,  // ✏️ hier anpassen, wenn neue Orte/Pins dazukommen
   // ── Nächste Woche / Aktueller Ausblick ─────────────────────────
-  naechsteWoche: 'Seit dem 20.12. sind wir in Asunción. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien 🙌',  // ✏️ hier anpassen
+  naechsteWoche: 'Seit dem 23.12. sind wir in Foz do Iguaçu in Brasilien, am Dreiländereck mit Argentinien und Paraguay 🙌',  // ✏️ hier anpassen
   // ── Aktueller Standort (Stadt-Ebene, fuer die Live-Reisestatus-Box) ─
-  standort: 'Asunción, Paraguay',  // ✏️ hier anpassen
+  standort: 'Foz do Iguaçu, Brasilien',  // ✏️ hier anpassen
   // ── Südamerika-Reise: Status pro Land ──────────────────────────
   suedamerika: [
     { name: 'Kolumbien',      iso: 170, status: 'visited', href: 'kolumbien.html'         },
@@ -23,10 +23,10 @@ const REISE = {
     { name: 'Bolivien',       iso:  68, status: 'visited', href: 'bolivien.html'          },
     { name: 'Chile',          iso: 152, status: 'visited', href: 'chile.html'             },
     { name: 'Argentinien',    iso:  32, status: 'visited', href: 'argentinien.html'       },
-    { name: 'Brasilien',      iso:  76, status: '',        href: 'laender.html#geplant'   },
+    { name: 'Brasilien',      iso:  76, status: 'current', href: 'brasilien.html'         },
     { name: 'Venezuela',      iso: 862, status: '',        href: '#'                      },
     { name: 'Uruguay',        iso: 858, status: 'visited', href: 'uruguay.html'           },
-    { name: 'Paraguay',       iso: 600, status: 'current', href: 'paraguay.html'          },
+    { name: 'Paraguay',       iso: 600, status: 'visited', href: 'paraguay.html'          },
     { name: 'Guyana',         iso: 328, status: '',        href: '#'                      },
     { name: 'Suriname',       iso: 740, status: '',        href: '#'                      },
     { name: 'Franz. Guayana', iso: 254, status: '',        href: '#'                      },

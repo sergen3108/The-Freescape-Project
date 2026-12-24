@@ -182,7 +182,7 @@
           <a href="argentinien.html" class="nav__dropdown-link">Argentinien</a>
           <a href="uruguay.html" class="nav__dropdown-link">Uruguay</a>
           <a href="paraguay.html" class="nav__dropdown-link">Paraguay</a>
-          <a href="laender.html#geplant" class="nav__dropdown-link nav__dropdown-link--geplant">Brasilien</a>
+          <a href="brasilien.html" class="nav__dropdown-link">Brasilien</a>
         </div>
       </div>
       <div class="nav__dropdown">
@@ -250,6 +250,7 @@
     <a href="argentinien.html" class="nav__mobile-link nav__mobile-sublink">Argentinien</a>
     <a href="uruguay.html" class="nav__mobile-link nav__mobile-sublink">Uruguay</a>
     <a href="paraguay.html" class="nav__mobile-link nav__mobile-sublink">Paraguay</a>
+    <a href="brasilien.html" class="nav__mobile-link nav__mobile-sublink">Brasilien</a>
   </div>
   <a href="https://www.youtube.com/@TheFreescapeProject" class="nav__mobile-link" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
@@ -350,15 +351,15 @@
             <li><div class="status-dot status-dot--visited"></div> Chile</li>
             <li><div class="status-dot status-dot--visited"></div> Argentinien</li>
             <li><div class="status-dot status-dot--visited"></div> Uruguay</li>
-            <li><div class="status-dot status-dot--current"></div> Paraguay &nbsp;<strong style="color:var(--terra-600);font-size:0.75rem;">← wir sind hier</strong></li>
-            <li><div class="status-dot status-dot--planned"></div> Brasilien</li>
+            <li><div class="status-dot status-dot--visited"></div> Paraguay</li>
+            <li><div class="status-dot status-dot--current"></div> Brasilien &nbsp;<strong style="color:var(--terra-600);font-size:0.75rem;">← wir sind hier</strong></li>
           </ul>
         </div>
 
         <!-- Nächste Station -->
         <div style="margin-top:1.25rem;background:var(--terra-100);border:1.5px solid var(--terra-300);border-radius:var(--r-lg);padding:1.25rem 1.5rem;">
           <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--terra-700);margin-bottom:0.5rem;">📍 Aktuell</p>
-          <p style="font-size:0.9rem;color:var(--terra-700);line-height:1.6;" id="naechste-woche-text">Seit dem 20.12. sind wir in Asunción. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien 🙌</p>
+          <p style="font-size:0.9rem;color:var(--terra-700);line-height:1.6;" id="naechste-woche-text">Seit dem 23.12. sind wir in Foz do Iguaçu in Brasilien, am Dreiländereck mit Argentinien und Paraguay 🙌</p>
         </div>
 
       </div>
@@ -418,7 +419,7 @@
           <a href="argentinien.html" class="footer__link">Argentinien</a>
           <a href="uruguay.html" class="footer__link">Uruguay</a>
           <a href="paraguay.html" class="footer__link">Paraguay</a>
-          <a href="laender.html#geplant" class="footer__link footer__link--geplant">Brasilien</a>
+          <a href="brasilien.html" class="footer__link">Brasilien</a>
         </div>
       </div>
       <div>
@@ -568,11 +569,11 @@ const pins = [
   { lat: -34.0453, lng: -53.5447, status: "visited", name: "Punta del Diablo", desc: "Vom 01. bis 04.12. im Fischerdorf an der Atlantikküste nahe der brasilianischen Grenze, mit dem Bus aus Cabo Polonio und zurück nach Montevideo.", link: "", linkText: "" },
   // ── PARAGUAY ───────────────────────────────────────────
   { lat: -27.3306, lng: -55.8667, status: "visited", name: "Encarnación", desc: "Vom 18. bis 20.12. am Río Paraná, mit dem Nachtbus aus Buenos Aires nach Posadas und von dort mit dem Bus über die Grenze, mit dem Bus weiter nach Asunción.", link: "", linkText: "" },
-  { lat: -25.2637, lng: -57.5759, status: "current", name: "Asunción ← wir sind hier", desc: "Seit dem 20.12. in der Hauptstadt Paraguays am Río Paraguay, mit dem Bus aus Encarnación. Am 23.12. geht es weiter nach Foz do Iguaçu in Brasilien.", link: "", linkText: "" },
+  { lat: -25.2637, lng: -57.5759, status: "visited", name: "Asunción", desc: "Vom 20. bis 23.12. in der Hauptstadt Paraguays am Río Paraguay, mit dem Bus aus Encarnación und weiter nach Foz do Iguaçu in Brasilien.", link: "", linkText: "" },
+  // ── BRASILIEN ──────────────────────────────────────────
+  { lat: -25.5163, lng: -54.5854, status: "current", name: "Foz do Iguaçu ← wir sind hier", desc: "Seit dem 23.12. an den Iguaçu-Wasserfällen, unsere erste Station in Brasilien.", link: "", linkText: "" },
   // ── JULIA (15. bis 22.10. separat) ─────────────────────
   { lat: -27.1127, lng: -109.3497, status: "visited", person: "julia", name: "Hanga Roa, Osterinsel", desc: "Julia war vom 15. bis 22.10. auf der Osterinsel (Rapa Nui), Sergen hat in Santiago auf sie gewartet.", link: "", linkText: "" },
-  // ── GEPLANT ────────────────────────────────────────────
-  { lat: -25.5163, lng: -54.5854, status: "planned", name: "Foz do Iguaçu", desc: "Geplant: ab dem 23.12., an den Iguaçu-Wasserfällen, unsere erste Station in Brasilien.", link: "", linkText: "" },
 ];
 
 const MAP_CENTER = [-10, -68];
@@ -636,7 +637,7 @@ const ROUTE = [
   { type: "land",   coords: [[-34.4626,-57.8400],[-34.6037,-58.3816]] },
   { type: "land",   coords: [[-34.6037,-58.3816],[-27.3671,-55.8961],[-27.3306,-55.8667]] },
   { type: "land",   coords: [[-27.3306,-55.8667],[-25.2637,-57.5759]] },
-  { type: "next",   coords: [[-25.2637,-57.5759],[-25.5163,-54.5854]] },
+  { type: "land",   coords: [[-25.2637,-57.5759],[-25.5163,-54.5854]] },
 ];
 
 const ROUTE_STYLES = {
