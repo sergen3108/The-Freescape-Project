@@ -18,7 +18,7 @@
    defaultKey ist die Sicht, die in Gesamtsumme und Vergleich
    zaehlt.
      zeitraum    Text fuer die Anzeige
-     tage        Anzahl Tage (Basis fuer "pro Tag")
+     tage        Anzahl Tage inkl. An- und Abreisetag (Basis fuer "pro Tag")
      gesamt      Summe (muss zur Summe der Kategorien passen)
      kategorien  activities | accommodation | food |
                  transportation | others
@@ -138,7 +138,7 @@ window.KOSTEN = [
     variants: {
       gesamt: {
         zeitraum: '08.09. bis 03.10., 09. bis 23.11. und 06. bis 18.12.2026',
-        tage: 51,
+        tage: 54,
         gesamt: 2761.27,
         kategorien: { activities: 352.35, accommodation: 825.84, food: 836.41, transportation: 724.89, others: 21.78 }
       }
@@ -152,7 +152,7 @@ window.KOSTEN = [
     variants: {
       gesamt: {
         zeitraum: '23.11. bis 06.12.2026',
-        tage: 13,
+        tage: 14,
         gesamt: 618.49,
         kategorien: { activities: 5.68, accommodation: 282.42, food: 175.49, transportation: 154.90, others: 0 }
       }
@@ -166,7 +166,7 @@ window.KOSTEN = [
     variants: {
       gesamt: {
         zeitraum: '18.12. bis 23.12.2026',
-        tage: 5,
+        tage: 6,
         gesamt: 210.56,
         kategorien: { activities: 17.31, accommodation: 85.58, food: 65.96, transportation: 41.71, others: 0 }
       }
