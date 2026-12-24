@@ -190,13 +190,13 @@ window.KostenWidget = (function () {
 
   /* Laenderuebergreifende Uebersicht (index.html): ein Donut aus den
      Gesamtsummen je Land, jedes Segment und jeder Legenden-Zeile
-     verlinkt zur Kosten-Sektion der jeweiligen Laenderseite.
+     verlinkt zur Kosten-Sektion der jeweiligen Laenderseite. Groesste Summe zuerst.
      items: [{ name, total, color, href }], ohne Angabe aus kosten-data.js */
   function initOverview(root, items) {
     if (!root) return;
     items = items || laender().map(function (l) {
       return { name: l.name, total: l.gesamt, color: l.color, href: l.href };
-    });
+    }).sort(function (a, b) { return b.total - a.total; });
     var sum = items.reduce(function (acc, it) { return acc + it.total; }, 0);
 
     var totalEl  = root.querySelector('[data-k="total"]');
