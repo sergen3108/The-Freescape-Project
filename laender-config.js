@@ -254,15 +254,14 @@ document.addEventListener('DOMContentLoaded', function () {
     html += '<div class="nav__dropdown-trenner"></div>';
     gruppen.forEach(function (g) {
       // Je Kontinent ein Untermenue, das seitlich aufklappt (Logik in main.js).
-      // --zeilen verteilt die Laender auf zwei Spalten.
       var id = 'nav-flyout-' + g.kontinent.slug;
-      var zeilen = Math.ceil((g.bereist.length + g.geplant.length) / 2);
       html += '<div class="nav__flyout">'
         + '<a href="' + g.kontinent.seite + '" class="nav__dropdown-link nav__flyout-toggle" aria-expanded="false" aria-controls="' + id + '">' + g.kontinent.name
         + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'
-        + '<div class="nav__flyout-menu" id="' + id + '" style="--zeilen:' + zeilen + '">';
+        + '<div class="nav__flyout-menu" id="' + id + '">';
       g.bereist.forEach(function (l) {
-        html += '<a href="' + l.datei + '" class="nav__dropdown-link">' + l.name + '</a>';
+        html += '<a href="' + l.datei + '" class="nav__dropdown-link">' + l.name
+          + (l.status === 'aktuell' ? ' <span class="nav__flyout-aktuell">Aktuell</span>' : '') + '</a>';
       });
       g.geplant.forEach(function (l) {
         html += '<a href="laender.html#geplant" class="nav__dropdown-link nav__dropdown-link--geplant">' + l.name + '</a>';

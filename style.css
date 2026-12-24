@@ -363,7 +363,8 @@ h4 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
 
 /* Untermenue je Kontinent ("Suedamerika"), klappt rechts neben dem
    Dropdown auf. Offen per Hover (Maus) oder .nav__flyout--open aus main.js. */
-.nav__flyout { position: relative; }
+/* Ohne eigenes position: das Untermenue richtet sich am Dropdown aus
+   und schliesst oben buendig mit ihm ab. */
 .nav__flyout-toggle {
   display: flex;
   align-items: center;
@@ -373,13 +374,11 @@ h4 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
 .nav__flyout-toggle svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; }
 .nav__flyout-menu {
   position: absolute;
-  top: calc(-1 * var(--sp-2) - 1px);
-  left: calc(100% + var(--sp-2) + 8px);
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(var(--zeilen, 5), auto);
-  grid-auto-columns: minmax(130px, 1fr);
-  column-gap: var(--sp-1);
+  top: -1px;
+  left: calc(100% + 6px);
+  min-width: 210px;
+  max-height: calc(100vh - var(--nav-h) - 16px);
+  overflow-y: auto;
   background: var(--green-900);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--r-md);
@@ -391,13 +390,50 @@ h4 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
      in die Laenderliste nicht zuklappt */
   transition: opacity var(--t-fast) 200ms, visibility 0s linear 350ms;
 }
-/* Bruecke ueber die Luecke zwischen den beiden Menues */
-.nav__flyout-menu::before {
+/* Bruecke ueber die Luecke zwischen den beiden Menues. Haengt am
+   Kontinent-Link, weil das Untermenue selbst scrollen kann. */
+.nav__flyout-toggle { position: relative; }
+.nav__flyout-toggle::after {
   content: '';
   position: absolute;
   top: 0; bottom: 0;
-  left: -20px;
-  width: 20px;
+  left: 100%;
+  width: 18px;
+}
+/* Laenderliste: feine Linien, Akzentstrich beim Drueberfahren */
+.nav__flyout-menu .nav__dropdown-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 7px var(--sp-3);
+  transition: color var(--t-fast), background var(--t-fast), padding-left var(--t-fast);
+}
+.nav__flyout-menu .nav__dropdown-link + .nav__dropdown-link { box-shadow: 0 -1px 0 rgba(255,255,255,0.06); }
+.nav__flyout-menu .nav__dropdown-link::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--terra-400);
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.nav__flyout-menu .nav__dropdown-link:hover,
+.nav__flyout-menu .nav__dropdown-link:focus-visible { padding-left: calc(var(--sp-3) + 6px); }
+.nav__flyout-menu .nav__dropdown-link:hover::before,
+.nav__flyout-menu .nav__dropdown-link:focus-visible::before { opacity: 1; }
+.nav__flyout-aktuell {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--white);
+  background: var(--terra-600);
+  padding: 4px 8px;
+  border-radius: var(--r-full);
 }
 .nav__flyout--open .nav__flyout-toggle { color: var(--white); background: rgba(255,255,255,0.08); }
 .nav__flyout--open .nav__flyout-menu {
